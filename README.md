@@ -1,3 +1,7 @@
+# Auctionator TradeScope 5.1.0
+
+Market Scanner displays equipment suffixes. Shift-click items from bags or the auction house into a focused TradeScope item field, or Shift-click a scanner icon to fill the auction search.
+
 # Auctionator TradeScope
 
 **Latest stable release: `5.0.0` (23 November 2026)** · WoW Forever 1.60.1 (`Interface 16001`) · Lua 5.1.

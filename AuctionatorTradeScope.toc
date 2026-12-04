@@ -2,7 +2,7 @@
 ## Title: Auctionator TradeScope
 ## Notes: Auctionator market terminal: price/supply history, dual-axis charts and market indicators
 ## Notes-ruRU: Рыночный терминал Auctionator: история цены и предложения, совмещённые графики и показатели
-## Version: 5.0.0
+## Version: 5.1.0
 ## Author: Gytautas Virbickas
 ## X-Category: Auction/Economy
 ## X-Localizations: enUS, ruRU
@@ -15,6 +15,7 @@
 Engine\Core.lua
 Engine\Combat.lua
 UI\Shared\Theme.lua
+UI\Shared\ItemLinkInput.lua
 Localization\Locales.lua
 Finance\Balance.lua
 Data\History.lua

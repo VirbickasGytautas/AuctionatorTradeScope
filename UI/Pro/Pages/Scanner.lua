@@ -41,6 +41,31 @@ local newPlot=C.newPlot
 local miniLine=C.miniLine
 local attachIndicatorCursor=C.attachIndicatorCursor
 
+local function visible(frame)
+  return frame and frame.IsVisible and frame:IsVisible()
+end
+
+local function fillAuctionSearch(name)
+  if not name or (A.InCombat and A.InCombat()) then return end
+  local modern,legacy=AuctionHouseFrame,AuctionFrame
+  if not visible(modern) and not visible(legacy) then return end
+
+  local shopping=AuctionatorShoppingFrame
+  local options=visible(shopping) and shopping.SearchOptions
+  if options and options.SetSearchTerm then
+    options:SetSearchTerm(name)
+    return
+  end
+
+  local searchBox=modern and modern.SearchBar and modern.SearchBar.SearchBox
+  if visible(modern) and visible(searchBox) then
+    if modern.SetSearchText then modern:SetSearchText(name)
+    elseif searchBox.SetText then searchBox:SetText(name) end
+  elseif visible(legacy) and visible(BrowseName) then
+    BrowseName:SetText(name)
+  end
+end
+
 function B.scanner(root)
   local p=newPage(root)
   heading(p,l("Market opportunities by discount, score and risk","Рыночные возможности: скидка, рейтинг и риск"),-12)
@@ -196,6 +221,9 @@ function B.scanner(root)
     local icon=row:CreateTexture(nil,"ARTWORK")
     icon:SetSize(21,21);icon:SetPoint("LEFT",row,"LEFT",7,0)
     row.scanIcon=icon
+    local iconButton=CreateFrame("Button",nil,row)
+    iconButton:SetSize(21,21);iconButton:SetPoint("LEFT",row,"LEFT",7,0)
+    row.scanIconButton=iconButton
     local columns={
       {"itemName",35,384,"LEFT"},
       {"discountText",429,91,"RIGHT"},
@@ -235,9 +263,12 @@ function B.scanner(root)
     local sorted={}
     for i=1,#results do sorted[i]=results[i] end
     if A.SortScannerResults then A.SortScannerResults(sorted,A.db.pro.scannerSort) end
-    local display,unknown,known={},0,0
+    local display,variants,unknown,known={},{},0,0
     for i=1,#sorted do
       local item=sorted[i]
+      local key=type(item.key)=="string" and item.key or ""
+      local variantID=key:match("^db:gr:(%d+):.+$")
+      if variantID then variants[variantID]=true end
       local link=A.ProItemLink and A.ProItemLink(item.key)
       local name,icon,id,ready
       if A.PeekItemMetadata then name,icon,id,ready=A.PeekItemMetadata(link) end
@@ -264,6 +295,17 @@ function B.scanner(root)
       if view then
         local item=view.item
         local itemName=view.name or string.format(l("Unknown item (#%d)","Неизвестный предмет (#%d)"),view.id or 0)
+        local key=type(item.key)=="string" and item.key or ""
+        local searchName=view.name
+        local variantName,suffix,suffixIndex=A.ScannerSuffixName(key,view.name)
+        if variantName then
+          itemName,searchName=variantName,variantName
+        elseif suffix or suffixIndex then
+          local label=suffix or string.format(l("Suffix #%d","Суффикс №%d"),suffixIndex)
+          itemName,searchName=itemName.." ["..label.."]",nil
+        elseif variants[key:match("^db:(%d+)$")] then
+          itemName=itemName..l(" (All variants)"," (Все варианты)")
+        end
         local score=item.score and tostring(item.score) or "?"
         local risk=item.risk and tostring(item.risk) or "?"
         row.itemName:SetText(itemName)
@@ -272,9 +314,14 @@ function B.scanner(root)
         row.scoreText:SetText(score)
         row.riskText:SetText(risk)
         row.scanIcon:SetTexture(view.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
-        row:SetScript("OnClick",function()inspect(item.key)end)
-        row:SetScript("OnEnter",function(self)
-          if self.hoverBackground then self.hoverBackground:Show() end
+        local function openHistory() inspect(item.key) end
+        row:SetScript("OnClick",openHistory)
+        row.scanIconButton:SetScript("OnClick",function()
+          if IsShiftKeyDown and IsShiftKeyDown() then fillAuctionSearch(searchName)
+          else openHistory() end
+        end)
+        local function showRowTooltip(self)
+          row.hoverBackground:Show()
           if not GameTooltip then return end
           GameTooltip:SetOwner(self,"ANCHOR_RIGHT")
           GameTooltip:SetText(itemName)
@@ -287,12 +334,20 @@ function B.scanner(root)
           if not item.score then GameTooltip:AddLine(l("Legacy results. Refresh the scanner to calculate scores.","Старые результаты. Обновите сканер для расчёта рейтингов."),1,.7,.4,true) end
           GameTooltip:AddLine(l("Risk is uncertainty, NOT the probability of failing to sell.","Риск — неопределённость, НЕ вероятность непродажи."),.9,.85,.65,true)
           GameTooltip:AddLine(l("Click to inspect market history.","Нажмите для просмотра истории."),.8,.9,1)
+          if searchName then
+            GameTooltip:AddLine(l("Shift-click the icon to fill the auction search.",
+              "Shift+клик по иконке подставит имя в поиск аукциона."),.8,.9,1,true)
+          end
           GameTooltip:Show()
-        end)
-        row:SetScript("OnLeave",function(self)
-          if self.hoverBackground then self.hoverBackground:Hide() end
+        end
+        local function hideRowTooltip()
+          row.hoverBackground:Hide()
           if GameTooltip then GameTooltip:Hide() end
-        end)
+        end
+        row:SetScript("OnEnter",showRowTooltip)
+        row:SetScript("OnLeave",hideRowTooltip)
+        row.scanIconButton:SetScript("OnEnter",showRowTooltip)
+        row.scanIconButton:SetScript("OnLeave",hideRowTooltip)
         row:Show()
       else
         if row.hoverBackground then row.hoverBackground:Hide() end
