@@ -1,3 +1,9 @@
+## 5.1.0
+
+- Market Scanner displays equipment suffixes and tracks each variant separately where Auctionator reports variant data.
+- Focus an item field in TradeScope and Shift-click an item in your bags or on the auction house to paste its link.
+- Shift-click a scanner item icon to fill the visible auction search. Click the row normally to open its market history.
+
 ## 5.0.0 — Stable release (published 23 November 2026)
 - Promoted from user-tested `5.0.0-rc1` without changes to game behavior other than version metadata.
 - A single unified TradeScope window, contextual help, embedded Terminal and Gold History, combined Activity / Quality page, improved charts and crafting navigation.

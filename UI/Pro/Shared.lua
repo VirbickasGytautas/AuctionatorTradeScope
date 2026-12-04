@@ -298,6 +298,9 @@ local function attachItemSearch(e,p)
       popup:Hide();return
     end
     local query=e:GetText() or ""
+    if asExactItem(query) and query:find("item:",1,true) then
+      matches={};popup:Hide();return
+    end
     local isNumeric=query:match("^%d+$")~=nil
     if #query < (isNumeric and 1 or 2) or not A.FindKnownItems then
       popup:Hide();return
@@ -357,10 +360,10 @@ local function attachItemSearch(e,p)
   -- The parent page can be hidden when switching tabs. Prevent stale popups.
   p:HookScript("OnHide",function()popup:Hide()end)
 end
-local function edit(p,caption,x,y,w,value,numeric,noItemSearch)
+local function edit(p,caption,x,y,w,value,numeric,noItemSearch,frameName)
   local label
   if caption then label=fs(p,caption,x,y-2,w+65) end
-  local e=CreateFrame("EditBox",nil,p,"InputBoxTemplate")
+  local e=CreateFrame("EditBox",frameName,p,"InputBoxTemplate")
   e:SetSize(w or 110,24);e:SetPoint("TOPLEFT",p,"TOPLEFT",x,y-23)
   e.label=label
   e:SetAutoFocus(false);e:SetMaxLetters(190)
@@ -375,8 +378,13 @@ local function edit(p,caption,x,y,w,value,numeric,noItemSearch)
 end
 -- Every analytical tab uses one label and a common baseline/left margin.
 -- Only the alerts page needs a lower row because its extra explanatory text.
+local marketInputCount=0
 local function marketInput(p,x,y,w)
-  local e=edit(p,l("Item / ID","Предмет / ID"),x or 20,y or -60,w or 216)
+  marketInputCount=marketInputCount+1
+  -- Auctionator may search automatically if the focused edit box has no name.
+  local e=edit(p,l("Item / ID","Предмет / ID"),x or 20,y or -60,w or 216,
+    nil,false,false,"ATSTradeScopeMarketItem"..marketInputCount)
+  A.RegisterItemLinkInput(e)
   e._proMarketItem=true
   p.proMarketEdit=e
   return e

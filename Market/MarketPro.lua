@@ -13,6 +13,26 @@ function A.ProItemLink(key)
   local id=itemID(key)
   return id and ("item:"..id) or nil
 end
+function A.ScannerSuffixName(key,baseName)
+  local id,suffix=key:match("^db:gr:(%d+):(.+)$")
+  if not id then return end
+  local index=tonumber(suffix)
+  if not index then return nil,suffix end
+
+  local utilities=Auctionator and Auctionator.Utilities
+  local bonusIDs=utilities and utilities.SuffixBonusIDs
+  if baseName and bonusIDs and C_Item and C_Item.GetItemNameByID then
+    for bonusID,labelIndex in pairs(bonusIDs) do
+      if labelIndex==index then
+        local link="item:"..id..string.rep(":",12).."1:"..bonusID
+        local name=C_Item.GetItemNameByID(link)
+        if name and name~="" and name~=baseName then return name end
+      end
+    end
+  end
+  local labels=utilities and utilities.SuffixLabels
+  return nil,labels and labels[index],index
+end
 function A.ProItemMeta(key)
   local id=itemID(key)
   if not id then return tostring(key), "Interface\\Icons\\INV_Misc_QuestionMark", nil, false end

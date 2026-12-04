@@ -207,6 +207,7 @@ local function create()
   f.query=CreateFrame("EditBox","ATSTradeScopeQuery",f,"InputBoxTemplate")
   f.query:SetSize(207,24);f.query:SetPoint("TOPLEFT",f,"TOPLEFT",25,-134)
   f.query:SetMaxLetters(255);f.query:SetAutoFocus(false)
+  A.RegisterItemLinkInput(f.query)
   local function queryAction()
     local raw=f.query:GetText()
     if not A.SelectItem(raw) then
