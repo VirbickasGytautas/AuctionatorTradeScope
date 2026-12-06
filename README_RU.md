@@ -1,14 +1,16 @@
-# Auctionator TradeScope 5.1.0
-
-Сканер рынка показывает суффиксы экипировки. Щёлкните по полю предмета TradeScope и сделайте Shift+клик по предмету в сумке или на аукционе, чтобы вставить ссылку. Shift+клик по иконке в сканере заполняет поле поиска аукциона.
-
 # Auctionator TradeScope
 
-**Последняя стабильная версия: `5.0.0` (23 ноября 2026 г.)** · WoW Forever 1.60.1 (`Interface 16001`) · Lua 5.1.
+**Последняя стабильная версия: `5.1.0` (4 декабря 2026 г.)** · WoW Forever 1.60.1 (`Interface 16001`) · Lua 5.1.
 
-[Страница CurseForge](https://www.curseforge.com/wow/addons/auctionator-tradescope) · [Тег исходников `v5.0.0`](https://github.com/VirbickasGytautas/AuctionatorTradeScope/tree/v5.0.0) · [Тесты Lua 5.1](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/45140016911) · [Загрузка на CurseForge](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/45141207710) · [English README](README.md)
+[Скачать 5.1.0 на CurseForge](https://www.curseforge.com/wow/addons/auctionator-tradescope/files/10031119) · [Тег исходников `v5.1.0`](https://github.com/VirbickasGytautas/AuctionatorTradeScope/tree/v5.1.0) · [Тесты Lua 5.1](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/47308529465) · [Загрузка на CurseForge](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/47310869531) · [English README](README.md)
 
-TradeScope дополняет Auctionator инструментами локального анализа рынка и торговли. **Версия 5.0.0 выпущена как стабильная**, а не ожидает публикации. Тег `v5.0.0` указывает на проверенный коммит `main` — `986ced9`. GitHub Actions успешно завершил шаг загрузки на CurseForge.
+TradeScope дополняет Auctionator инструментами локального анализа рынка и торговли.
+
+## Что нового в 5.1.0
+
+- Сканер рынка ведёт отдельную историю для вариантов экипировки с суффиксами, когда Auctionator передаёт данные о варианте.
+- Shift+клик по предмету в сумке или на аукционе вставляет ссылку в активное поле предмета TradeScope.
+- Shift+клик по иконке предмета в сканере заполняет поле поиска аукциона.
 
 ## Возможности версии 5.0.0
 

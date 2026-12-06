@@ -1,14 +1,16 @@
-# Auctionator TradeScope 5.1.0
-
-Market Scanner displays equipment suffixes. Shift-click items from bags or the auction house into a focused TradeScope item field, or Shift-click a scanner icon to fill the auction search.
-
 # Auctionator TradeScope
 
-**Latest stable release: `5.0.0` (23 November 2026)** · WoW Forever 1.60.1 (`Interface 16001`) · Lua 5.1.
+**Latest stable release: `5.1.0` (4 December 2026)** · WoW Forever 1.60.1 (`Interface 16001`) · Lua 5.1.
 
-[CurseForge project](https://www.curseforge.com/wow/addons/auctionator-tradescope) · [Source tag `v5.0.0`](https://github.com/VirbickasGytautas/AuctionatorTradeScope/tree/v5.0.0) · [Lua 5.1 CI](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/45140016911) · [CurseForge publishing workflow](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/45141207710) · [Русская версия](README_RU.md)
+[Download 5.1.0 on CurseForge](https://www.curseforge.com/wow/addons/auctionator-tradescope/files/10031119) · [Source tag `v5.1.0`](https://github.com/VirbickasGytautas/AuctionatorTradeScope/tree/v5.1.0) · [Lua 5.1 CI](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/47308529465) · [CurseForge publishing workflow](https://github.com/VirbickasGytautas/AuctionatorTradeScope/actions/runs/47310869531) · [Русская версия](README_RU.md)
 
-TradeScope extends Auctionator with local market research and trading tools. **Version 5.0.0 is the released stable version**, not an unpublished staging build. The `v5.0.0` tag points to the tested `main` commit `986ced9`; the release workflow completed its CurseForge upload step successfully.
+TradeScope extends Auctionator with local market research and trading tools.
+
+## What's new in 5.1.0
+
+- Market Scanner keeps separate history for equipment suffix variants when Auctionator supplies the variant.
+- Shift-click an item in your bags or at the auction house to insert it into a focused TradeScope item field.
+- Shift-click an item icon in Market Scanner to fill the auction house search field.
 
 ## What's in 5.0.0
 
